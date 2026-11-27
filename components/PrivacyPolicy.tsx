@@ -60,7 +60,7 @@ export function PrivacyPolicy({ locale = 'en' }: { locale?: Locale }) {
       <header className="legal-hero">
         <div className="shell legal-hero-inner">
           <div>
-            <p className="eyebrow">EZHaru Recorder</p>
+            <p className="eyebrow">EZHaru Voice</p>
             <h1>{doc.title}</h1>
             <p className="legal-date">{ko ? '시행일' : 'Effective date'}: {doc.effectiveDate}</p>
           </div>
@@ -68,7 +68,7 @@ export function PrivacyPolicy({ locale = 'en' }: { locale?: Locale }) {
             <span className="legal-shield" aria-hidden="true">✓</span>
             <div>
               <strong>{ko ? '명확하고 투명한 데이터 처리' : 'Clear, transparent data handling'}</strong>
-              <p>{ko ? 'Recorder가 무엇을 처리하고 어디에 저장하는지 정확히 설명합니다.' : 'Exactly what Recorder processes, where it goes, and how long it stays.'}</p>
+              <p>{ko ? 'Voice가 무엇을 처리하고 어디에 저장하는지 정확히 설명합니다.' : 'Exactly what Voice processes, where it goes, and how long it stays.'}</p>
             </div>
           </div>
         </div>
@@ -76,8 +76,8 @@ export function PrivacyPolicy({ locale = 'en' }: { locale?: Locale }) {
 
       <div className="shell legal-layout">
         <aside className="legal-aside">
-          <Link href={localizePath(locale, '/products/recorder/')} className="legal-back">← {ko ? 'Recorder로 돌아가기' : 'Back to Recorder'}</Link>
-          <p>{ko ? '이 정책은 EZHaru Recorder에 적용됩니다.' : 'This policy applies to EZHaru Recorder.'}</p>
+          <Link href={localizePath(locale, '/products/recorder/')} className="legal-back">← {ko ? 'Voice로 돌아가기' : 'Back to Voice'}</Link>
+          <p>{ko ? '이 정책은 EZHaru Voice에 적용됩니다.' : 'This policy applies to EZHaru Voice.'}</p>
           <a href="mailto:Help@ezharu.co">Help@ezharu.co</a>
         </aside>
 

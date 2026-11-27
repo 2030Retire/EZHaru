@@ -2,8 +2,8 @@ import type { Metadata } from 'next';
 import { DeleteAccountPage } from '@/components/DeleteAccountPage';
 
 export const metadata: Metadata = {
-  title: 'Delete your Recorder account',
-  description: 'Request permanent deletion of your EZHaru Recorder account and server-side account data.',
+  title: 'Delete your Voice account',
+  description: 'Request permanent deletion of your EZHaru Voice account and server-side account data.',
   alternates: {
     canonical: 'https://ezharu.co/products/recorder/delete-account/',
     languages: {

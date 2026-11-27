@@ -47,14 +47,14 @@ export function DeleteAccountPage({ locale = 'en' }: { locale?: Locale }) {
     <article className="legal-page delete-account-page">
       <header className="legal-hero">
         <div className="shell legal-hero-inner">
-          <div><p className="eyebrow">EZHaru Recorder</p><h1>{doc.title}</h1></div>
+          <div><p className="eyebrow">EZHaru Voice</p><h1>{doc.title}</h1></div>
           <div className="legal-trust-card"><span className="legal-shield" aria-hidden="true">✓</span><div><strong>{ko ? '본인 확인 후 즉시 처리' : 'Verified, immediate deletion'}</strong><p>{ko ? 'Google 로그인으로 계정 소유권을 확인한 뒤 서버 데이터를 영구 삭제합니다.' : 'Google sign-in verifies ownership before server-side account data is permanently removed.'}</p></div></div>
         </div>
       </header>
       <div className="shell legal-layout">
         <aside className="legal-aside">
           <Link className="legal-back" href={localizePath(locale, '/products/recorder/privacy/')}>← {doc.backLabel}</Link>
-          <p>{ko ? 'EZHaru Recorder 계정 삭제 요청 페이지입니다.' : 'Account deletion request for EZHaru Recorder.'}</p>
+          <p>{ko ? 'EZHaru Voice 계정 삭제 요청 페이지입니다.' : 'Account deletion request for EZHaru Voice.'}</p>
           <a href="mailto:Help@ezharu.co">Help@ezharu.co</a>
         </aside>
         <div className="legal-content">
