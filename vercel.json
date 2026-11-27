@@ -10,8 +10,8 @@
       "permanent": true
     },
     {
-      "source": "/products/recorder/:path*",
-      "destination": "/products/voice/:path*",
+      "source": "/products/recorder/:path(.*)",
+      "destination": "/products/voice/:path",
       "permanent": true
     },
     {
@@ -20,8 +20,8 @@
       "permanent": true
     },
     {
-      "source": "/ko/products/recorder/:path*",
-      "destination": "/ko/products/voice/:path*",
+      "source": "/ko/products/recorder/:path(.*)",
+      "destination": "/ko/products/voice/:path",
       "permanent": true
     }
   ]
