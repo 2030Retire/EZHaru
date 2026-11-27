@@ -2,5 +2,27 @@
   "$schema": "https://openapi.vercel.sh/vercel.json",
   "buildCommand": "npm run build",
   "outputDirectory": "out",
-  "installCommand": "npm install"
+  "installCommand": "npm install",
+  "redirects": [
+    {
+      "source": "/products/recorder",
+      "destination": "/products/voice/",
+      "permanent": true
+    },
+    {
+      "source": "/products/recorder/:path*",
+      "destination": "/products/voice/:path*",
+      "permanent": true
+    },
+    {
+      "source": "/ko/products/recorder",
+      "destination": "/ko/products/voice/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/products/recorder/:path*",
+      "destination": "/ko/products/voice/:path*",
+      "permanent": true
+    }
+  ]
 }

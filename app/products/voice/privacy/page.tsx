@@ -5,10 +5,10 @@ export const metadata: Metadata = {
   title: 'Voice Privacy Policy',
   description: 'EZHaru Voice Privacy Policy. Learn what data is processed, where it is stored, and how long it is retained.',
   alternates: {
-    canonical: 'https://ezharu.co/products/recorder/privacy/',
+    canonical: 'https://ezharu.co/products/voice/privacy/',
     languages: {
-      en: 'https://ezharu.co/products/recorder/privacy/',
-      ko: 'https://ezharu.co/ko/products/recorder/privacy/',
+      en: 'https://ezharu.co/products/voice/privacy/',
+      ko: 'https://ezharu.co/ko/products/voice/privacy/',
     },
   },
 };

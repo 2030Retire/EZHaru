@@ -20,8 +20,8 @@ const documents = data as Record<Locale, Document>;
 const inlinePattern = /\*\*(.*?)\*\*|\[([^\]]+)\]\(([^)]+)\)/g;
 
 function destination(href: string) {
-  if (href === '/haru/privacy/') return '/products/recorder/privacy/';
-  if (href === '/haru/delete-account/') return '/products/recorder/delete-account/';
+  if (href === '/haru/privacy/') return '/products/voice/privacy/';
+  if (href === '/haru/delete-account/') return '/products/voice/delete-account/';
   return href;
 }
 
@@ -53,7 +53,7 @@ export function DeleteAccountPage({ locale = 'en' }: { locale?: Locale }) {
       </header>
       <div className="shell legal-layout">
         <aside className="legal-aside">
-          <Link className="legal-back" href={localizePath(locale, '/products/recorder/privacy/')}>← {doc.backLabel}</Link>
+          <Link className="legal-back" href={localizePath(locale, '/products/voice/privacy/')}>← {doc.backLabel}</Link>
           <p>{ko ? 'EZHaru Voice 계정 삭제 요청 페이지입니다.' : 'Account deletion request for EZHaru Voice.'}</p>
           <a href="mailto:Help@ezharu.co">Help@ezharu.co</a>
         </aside>

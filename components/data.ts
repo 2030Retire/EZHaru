@@ -1,4 +1,4 @@
-export type ProductKey = 'recorder' | 'expense' | 'invoice' | 'class';
+export type ProductKey = 'voice' | 'expense' | 'invoice' | 'class';
 export type Locale = 'en' | 'ko';
 
 export type Product = {
@@ -20,7 +20,7 @@ export type Product = {
 
 export const products: Product[] = [
   {
-    slug: 'recorder',
+    slug: 'voice',
     name: 'EZHaru Voice',
     shortName: 'Voice',
     logo: '/images/symbols/voice.png',

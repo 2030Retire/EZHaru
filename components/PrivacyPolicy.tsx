@@ -20,10 +20,10 @@ type LegalDoc = {
 const docs = privacyData as Record<Locale, LegalDoc>;
 
 function policyHref(href: string) {
-  if (href === '/haru/privacy/') return '/products/recorder/privacy/';
+  if (href === '/haru/privacy/') return '/products/voice/privacy/';
   // 2026-11-01: 삭제 페이지 정본은 ezharu.co — Play Data safety 의 삭제 URL 과 같아야 한다
-  if (href === '/haru/delete-account/') return '/products/recorder/delete-account/';
-  if (href === '/ko/haru/delete-account/') return '/ko/products/recorder/delete-account/';
+  if (href === '/haru/delete-account/') return '/products/voice/delete-account/';
+  if (href === '/ko/haru/delete-account/') return '/ko/products/voice/delete-account/';
   return href;
 }
 
@@ -76,7 +76,7 @@ export function PrivacyPolicy({ locale = 'en' }: { locale?: Locale }) {
 
       <div className="shell legal-layout">
         <aside className="legal-aside">
-          <Link href={localizePath(locale, '/products/recorder/')} className="legal-back">← {ko ? 'Voice로 돌아가기' : 'Back to Voice'}</Link>
+          <Link href={localizePath(locale, '/products/voice/')} className="legal-back">← {ko ? 'Voice로 돌아가기' : 'Back to Voice'}</Link>
           <p>{ko ? '이 정책은 EZHaru Voice에 적용됩니다.' : 'This policy applies to EZHaru Voice.'}</p>
           <a href="mailto:Help@ezharu.co">Help@ezharu.co</a>
         </aside>
