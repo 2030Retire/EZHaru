@@ -140,7 +140,7 @@ export function ReviewBanner({ locale = 'en' }: { locale?: Locale }) {
   return (
     <section className="review-wrap"><div className="shell review-banner">
       <Image src="/images/operational-review.png" alt="Two professionals reviewing a business process together" fill sizes="(max-width: 800px) 100vw, 1100px" />
-      <div className="review-copy"><p className="eyebrow">{ko ? '더 현명한 시작' : 'START SMARTER'}</p><h2>{ko ? '2주 운영 진단' : 'Two-Week Operational Review'}</h2><h3>{ko ? '고정가 $2,400' : '$2,400 fixed price'}</h3><p>{ko ? '현재 운영을 살펴보고 가장 큰 병목 세 가지를 찾아, 지금 할 일 / 나중에 할 일 / 하지 않을 일 로드맵을 제공합니다.' : 'We review your current operation, identify the top three bottlenecks, and leave you with a practical now / later / never roadmap.'}</p><Link className="button" href={localizePath(locale, '/contact/')}>{ko ? '진단 요청' : 'Request a Review'} <Arrow /></Link></div>
+      <div className="review-copy"><p className="eyebrow">{ko ? '더 현명한 시작' : 'START SMARTER'}</p><h2>{ko ? '2주 운영 진단' : 'Two-Week Operational Review'}</h2><h3>{ko ? '회사 규모에 맞춘 견적' : 'Quoted to your company’s size'}</h3><p>{ko ? '현재 운영을 살펴보고 가장 큰 병목 세 가지를 찾아, 지금 할 일 / 나중에 할 일 / 하지 않을 일 로드맵을 제공합니다.' : 'We review your current operation, identify the top three bottlenecks, and leave you with a practical now / later / never roadmap.'}</p><Link className="button" href={localizePath(locale, '/contact/')}>{ko ? '진단 요청' : 'Request a Review'} <Arrow /></Link></div>
     </div></section>
   );
 }
