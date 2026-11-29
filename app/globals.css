@@ -3002,3 +3002,33 @@ html[lang='ko'] .page-hero h1 {
 .ax-phase h2 {
   margin-top: 8px;
 }
+
+/* Korean: break lines between words, never inside one; keep headings evenly balanced. */
+body {
+  word-break: keep-all;
+  overflow-wrap: break-word;
+}
+h1,
+h2,
+h3 {
+  text-wrap: balance;
+}
+p,
+li {
+  text-wrap: pretty;
+}
+/* Product story without its own photograph */
+.story-photo.no-photo {
+  height: auto;
+  min-height: 280px;
+  display: flex;
+  align-items: center;
+  background:
+    radial-gradient(circle at 85% 20%, rgba(23, 191, 240, 0.18), transparent 45%),
+    linear-gradient(135deg, #eaf5ff, #ffffff 70%);
+  border: 1px solid var(--line);
+}
+.story-photo.no-photo .story-copy {
+  position: relative;
+  max-width: 720px;
+}
