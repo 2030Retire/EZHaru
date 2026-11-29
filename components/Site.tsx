@@ -74,7 +74,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
         <div><h3>{ko ? '회사' : 'Company'}</h3><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={href('/products/voice/privacy/')}>{ko ? 'Voice 개인정보처리방침' : 'Voice Privacy'}</Link></div>
         <p className="script-note">{ko ? <>일은 줄이고.<br />진전은 더 크게.</> : <>Less work.<br />More progress.</>}</p>
       </div>
-      <div className="shell footer-bottom"><span>© 2026 EZHaru, LLC. {ko ? '모든 권리 보유.' : 'All rights reserved.'} · 200 Mill Crossing Ct, Sugar Hill, GA 30518 · (770) 366-6336</span><span>Groundwork before AI.</span></div>
+      <div className="shell footer-bottom"><span>© 2026 EZHaru, LLC. {ko ? '모든 권리 보유.' : 'All rights reserved.'} · Sugar Hill, GA · (470) 789-0023</span><span>Groundwork before AI.</span></div>
     </footer>
   );
 }
