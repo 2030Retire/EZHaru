@@ -1,4 +1,4 @@
-export type ProductKey = 'voice' | 'expense' | 'invoice' | 'class';
+export type ProductKey = 'voice' | 'expense' | 'invoice' | 'class' | 'pbc' | 'flow';
 export type Locale = 'en' | 'ko';
 
 export type Product = {
@@ -139,6 +139,66 @@ export const products: Product[] = [
       { title: 'Built to broaden', body: 'The model began in martial arts but supports studios, academies, and other class-based programs.' },
     ],
   },
+  {
+    slug: 'pbc',
+    name: 'EZHaru PBC',
+    shortName: 'PBC',
+    logo: '/images/symbols/pbc.png',
+    image: '/images/operational-review.png',
+    imageAlt: 'Two professionals reviewing client documents together',
+    eyebrow: 'Client documents for CPA firms',
+    title: 'Request once. Collect everything.',
+    cardLine: 'PBC requests, uploads and hand-over in one portal for CPA firms.',
+    description: 'For CPA firms that collect documents from clients every audit season. Last year’s request list carries forward, clients upload into the firm’s own SharePoint, and the team sees what’s missing on one screen.',
+    closing: 'Less chasing, more auditing.',
+    features: [
+      { title: 'Last year’s list, carried forward', body: 'Start a new engagement from last season’s requests, with dates and due dates moved forward automatically.' },
+      { title: 'Clients invite their own people', body: 'The client’s lead adds colleagues from the company’s approved email domains, without asking the firm.' },
+      { title: 'Upload by request or folder', body: 'Clients attach files to each request, or drop a whole folder and keep its structure.' },
+      { title: 'One board, automatic reminders', body: 'See late and missing items for each client, and let reminders go out on schedule.' },
+    ],
+    workflow: [
+      { title: 'Send the list', body: 'Roll last year’s request list forward, adjust it, and send it to the client.' },
+      { title: 'Client joins', body: 'The client’s lead signs in with an email code and assigns requests to their team.' },
+      { title: 'Upload and review', body: 'Files arrive by request or by folder. Staff accept them or return them with a reason.' },
+      { title: 'Hand over and close', body: 'Accepted files are copied to the engagement’s working folder with the originals kept. Closing locks uploads and sends the client a summary.' },
+    ],
+    assurances: [
+      { title: 'Files stay in your SharePoint', body: 'Documents are stored in the firm’s own SharePoint. The portal reaches only the sites the firm grants and never deletes firm files.' },
+      { title: 'Every firm walled off', body: 'Each firm’s data is separated at the database level and runs on its own web address and brand.' },
+      { title: 'Everything on record', body: 'Every action goes into an audit log that can’t be edited. Support access works only when the firm switches it on, and each visit is recorded.' },
+    ],
+  },
+  {
+    slug: 'flow',
+    name: 'EZHaru Flow',
+    shortName: 'Flow',
+    logo: '/images/symbols/flow.png',
+    image: '/images/about-operations-v2.png',
+    imageAlt: 'An operations team reviewing work on shared screens',
+    eyebrow: 'The toolkit behind EZHaru AX',
+    title: 'Your operations, on one screen.',
+    cardLine: 'Orders, inventory, requests and AI analysis together on one screen.',
+    description: 'The toolkit we bring to every AX project. Order-to-ship tracking, tablet inventory counts, AI request intake and management analysis live in one portal, built for read-only connections to the systems you already run.',
+    closing: 'See your operations clearly, then decide what to change.',
+    features: [
+      { title: 'Order-to-ship visibility', body: 'Every order line tracked through delivery, with warning signals and grouped subtotals.' },
+      { title: 'Tablet inventory counts', body: 'Workers scan cell by cell in a blind count, then the report sorts every difference by type.' },
+      { title: 'Requests into owned work', body: 'AI summarizes each incoming email, looks up the referenced documents, and suggests an owner.' },
+      { title: 'AI management analysis', body: 'One click turns the dashboard’s own figures into findings, each linked to its source rows.' },
+    ],
+    workflow: [
+      { title: 'Map your processes', body: 'We learn your flows, your terms and the systems that hold your data.' },
+      { title: 'Connect read-only', body: 'Flow reads the data it needs and never writes back to your records.' },
+      { title: 'Adapt the screens', body: 'Lists, signals and queues are set to your names and rules.' },
+      { title: 'Act on exceptions', body: 'Your team works the exceptions, with AI drafting and people deciding.' },
+    ],
+    assurances: [
+      { title: 'Read-only by design', body: 'Lookups use fixed read-only queries, and no screen sends email or writes to outside systems.' },
+      { title: 'AI cites only real figures', body: 'Any number not found in the screen’s own data is marked unverified, and a finding with no grounded number is dropped.' },
+      { title: 'People decide', body: 'AI suggests an owner but never assigns, and reply drafts appear only when a person asks.' },
+    ],
+  },
 ];
 
 export const productBySlug = Object.fromEntries(products.map((p) => [p.slug, p])) as Record<ProductKey, Product>;
@@ -246,6 +306,58 @@ export const productsKo: Product[] = [
       { title: '규칙을 데이터로', body: '가입일, 결제일, 계약기간, 예외를 운영 값으로 관리합니다.' },
       { title: '조용한 실패 방지', body: '필수 정보가 빠진 기록은 눈에 보이는 수동 처리 목록에 남습니다.' },
       { title: '넓어지는 구조', body: '무술에서 시작했지만 스튜디오, 아카데미, 다양한 수업 프로그램을 지원합니다.' },
+    ],
+  },
+  {
+    ...products.find(p => p.slug === 'pbc')!,
+    imageAlt: '고객 자료를 함께 검토하는 두 전문가',
+    eyebrow: '회계법인의 고객 자료 수집',
+    title: '요청은 한 번, 자료는 한곳에.',
+    cardLine: '회계법인의 PBC 요청·자료 수집·내부 전달을 포털 하나로.',
+    description: '감사 시즌마다 고객 자료를 모으는 회계법인을 위한 PBC 포털입니다. 작년 요청 목록을 그대로 이어 쓰고, 고객 파일은 회계법인 SharePoint로 바로 들어오며, 빠진 자료는 한 화면에서 확인합니다.',
+    closing: '자료 독촉은 줄이고, 감사에 집중하세요.',
+    features: [
+      { title: '작년 목록 그대로 이월', body: '지난 시즌 요청으로 새 감사를 시작하면 문구 속 날짜와 기한이 알아서 바뀝니다.' },
+      { title: '고객이 직접 초대', body: '고객사 담당 리더가 허용된 도메인 안에서 동료를 직접 초대합니다.' },
+      { title: '요청별로, 폴더째로', body: '요청마다 파일을 올려도 되고, 폴더를 통째로 끌어다 놓아도 구조가 그대로 유지됩니다.' },
+      { title: '한눈에 보는 진행 현황', body: '고객별 미제출·지연 항목을 한 화면에서 보고, 리마인더는 정해진 일정에 맞춰 자동으로 나갑니다.' },
+    ],
+    workflow: [
+      { title: '요청 보내기', body: '작년 목록을 이월해 손본 뒤 고객에게 보냅니다.' },
+      { title: '고객 합류', body: '고객 리더는 비밀번호 없이 이메일 코드로 로그인해 팀원에게 요청을 나눠 줍니다.' },
+      { title: '업로드와 검토', body: '자료가 요청별·폴더별로 들어오면, 직원이 수락하거나 사유를 적어 돌려보냅니다.' },
+      { title: '전달과 마감', body: '수락한 파일은 원본을 그대로 둔 채 감사 작업 폴더로 복사됩니다. 마감하면 업로드가 막히고 고객에게 제출 요약이 갑니다.' },
+    ],
+    assurances: [
+      { title: '파일은 회계법인 SharePoint에', body: '자료는 회계법인 SharePoint에 보관됩니다. 포털은 허락받은 사이트에만 접근하고, 회계법인 자료를 지우지 않습니다.' },
+      { title: '회계법인마다 완전히 분리', body: '데이터는 DB에서 회계법인별로 격리되고, 회계법인마다 자기 주소와 브랜드로 운영됩니다.' },
+      { title: '모든 활동을 기록', body: '모든 작업이 수정할 수 없는 감사 로그로 남습니다. 운영자 지원 접속은 회계법인이 허용했을 때만 가능하고, 접속할 때마다 기록됩니다.' },
+    ],
+  },
+  {
+    ...products.find(p => p.slug === 'flow')!,
+    imageAlt: '공유 화면으로 업무를 검토하는 운영팀',
+    eyebrow: 'EZHaru AX를 받치는 도구',
+    title: '운영 전체를 한 화면에.',
+    cardLine: '주문·재고·요청·AI 분석을 한 화면에서 봅니다.',
+    description: '모든 AX 프로젝트에 가져가는 실무 도구입니다. 주문부터 출고까지의 흐름, 태블릿 재고 실사, AI 요청 접수, 경영 분석을 한 포털에 담았고, 지금 쓰시는 시스템에 읽기 전용으로 연결하도록 설계했습니다.',
+    closing: '먼저 또렷하게 보고, 그다음 바꿀 것을 정합니다.',
+    features: [
+      { title: '주문에서 출고까지', body: '주문 라인마다 출고까지의 진행과 경고 신호를 묶음별 소계와 함께 보여 줍니다.' },
+      { title: '태블릿 재고 실사', body: '장부 수량을 보지 않고 셀 단위로 스캔하면 리포트가 차이를 유형별로 나눠 줍니다.' },
+      { title: '메일 요청을 담당 업무로', body: '들어온 메일을 AI가 요약하고, 언급된 문서를 조회하고, 담당자를 추천합니다.' },
+      { title: 'AI 경영 분석', body: '버튼 한 번이면 화면의 집계 숫자로 분석을 쓰고, 발견마다 근거 데이터로 이어집니다.' },
+    ],
+    workflow: [
+      { title: '업무 파악', body: '고객사의 업무 흐름과 용어, 데이터가 있는 시스템을 먼저 이해합니다.' },
+      { title: '읽기 전용 연결', body: '필요한 데이터만 읽어 오고, 원본 기록은 바꾸지 않습니다.' },
+      { title: '화면 맞춤', body: '목록·신호·대기열을 고객사의 이름과 규칙에 맞춥니다.' },
+      { title: '예외 처리', body: 'AI가 초안을 잡고 사람이 결정하며, 팀은 예외 건에 집중합니다.' },
+    ],
+    assurances: [
+      { title: '읽기 전용 원칙', body: '조회는 정해진 읽기 전용 쿼리만 쓰고, 메일 발송이나 외부 시스템 쓰기 경로가 없습니다.' },
+      { title: '화면의 숫자만 인용하는 AI', body: '화면 데이터에 없는 숫자는 미검증으로 표시하고, 근거 숫자가 없는 분석은 버립니다.' },
+      { title: '결정은 사람이', body: 'AI는 담당자를 추천만 하고, 답장 초안은 사람이 요청할 때만 만듭니다.' },
     ],
   },
 ];

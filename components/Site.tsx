@@ -39,6 +39,7 @@ export function Header({ locale = 'en', alternateHref }: { locale?: Locale; alte
         </Link>
         <nav className="desktop-nav" aria-label={ko ? '주요 메뉴' : 'Primary navigation'}>
           <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link>
+          <Link href={href('/ax/')}>AX</Link>
           <Link href={href('/solutions/')}>{ko ? '솔루션' : 'Solutions'}</Link>
           <Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
           <Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link>
@@ -49,7 +50,7 @@ export function Header({ locale = 'en', alternateHref }: { locale?: Locale; alte
         <details className="mobile-menu">
           <summary aria-label={ko ? '메뉴 열기' : 'Open menu'}><i /><i /><i /></summary>
           <nav>
-            <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link><Link href={href('/solutions/')}>{ko ? '솔루션' : 'Solutions'}</Link><Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
+            <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/solutions/')}>{ko ? '솔루션' : 'Solutions'}</Link><Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
             <Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={ko ? '/' : '/ko/'}>{ko ? 'English' : '한국어'}</Link>
           </nav>
         </details>
@@ -69,7 +70,7 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           <p>{ko ? '작은 회사와 그 안에서 일하는 사람을 위한 실용적인 소프트웨어와 자동화.' : 'Practical software and automation for small companies — and the people who run them.'}</p>
         </div>
         <div><h3>{ko ? '제품' : 'Products'}</h3>{products.map(p => <Link key={p.slug} href={href(`/products/${p.slug}/`)}>{p.shortName}</Link>)}</div>
-        <div><h3>{ko ? '솔루션' : 'Solutions'}</h3><Link href={href('/solutions/')}>{ko ? '업무 진단' : 'Assessment'}</Link><Link href={href('/solutions/')}>{ko ? '운영 시스템' : 'Operational systems'}</Link><Link href={href('/solutions/')}>{ko ? '연결' : 'Integration'}</Link><Link href={href('/solutions/')}>{ko ? '자동화' : 'Automation'}</Link></div>
+        <div><h3>{ko ? '솔루션' : 'Solutions'}</h3><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/solutions/')}>{ko ? '업무 진단' : 'Assessment'}</Link><Link href={href('/solutions/')}>{ko ? '운영 시스템' : 'Operational systems'}</Link><Link href={href('/solutions/')}>{ko ? '연결' : 'Integration'}</Link><Link href={href('/solutions/')}>{ko ? '자동화' : 'Automation'}</Link></div>
         <div><h3>{ko ? '회사' : 'Company'}</h3><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={href('/products/voice/privacy/')}>{ko ? 'Voice 개인정보처리방침' : 'Voice Privacy'}</Link></div>
         <p className="script-note">{ko ? <>일은 줄이고.<br />진전은 더 크게.</> : <>Less work.<br />More progress.</>}</p>
       </div>
@@ -97,16 +98,23 @@ export function ProductCard({ product, locale = 'en' }: { product: Product; loca
   );
 }
 
+const mockups: Record<ProductKey, { en: [string, string[]]; ko: [string, string[]] }> = {
+  voice: { en: ['Your recordings', ['Monday project sync', 'Site visit notes', 'Team decisions']], ko: ['내 녹음', ['월요일 프로젝트 회의', '현장 방문 기록', '팀 의사결정']] },
+  expense: { en: ['Expenses', ['Bright Office Supply', 'Northline Hotel', 'City Parking']], ko: ['경비', ['사무용품 구매', '출장 호텔', '주차비']] },
+  invoice: { en: ['Invoices', ['Northstar Studio', 'Greenfield Group', 'Summit Training']], ko: ['인보이스', ['노스스타 스튜디오', '그린필드 그룹', '서밋 트레이닝']] },
+  class: { en: ['Today’s classes', ['Beginner Class', 'Leadership Team', 'Saturday Workshop']], ko: ['오늘의 수업', ['초급반', '리더십 팀', '토요일 워크숍']] },
+  pbc: { en: ['Client requests', ['Bank statements', 'Fixed asset rollforward', 'Payroll registers']], ko: ['고객 요청 자료', ['은행 거래 내역', '유형자산 증감표', '급여 대장']] },
+  flow: { en: ['Order to ship', ['Order 1042 · 3 lines', 'Cycle count · Aisle B', 'Customer request']], ko: ['주문에서 출고까지', ['주문 1042 · 3개 라인', '재고 실사 · B 통로', '고객 요청']] },
+};
+
 export function ProductMockup({ type, compact = false, locale = 'en' }: { type: ProductKey; compact?: boolean; locale?: Locale }) {
   const ko = locale === 'ko';
-  const rows = ko
-    ? (type === 'voice' ? ['월요일 프로젝트 회의', '현장 방문 기록', '팀 의사결정'] : type === 'expense' ? ['사무용품 구매', '출장 호텔', '주차비'] : type === 'invoice' ? ['노스스타 스튜디오', '그린필드 그룹', '서밋 트레이닝'] : ['초급반', '리더십 팀', '토요일 워크숍'])
-    : (type === 'voice' ? ['Monday project sync', 'Site visit notes', 'Team decisions'] : type === 'expense' ? ['Bright Office Supply', 'Northline Hotel', 'City Parking'] : type === 'invoice' ? ['Northstar Studio', 'Greenfield Group', 'Summit Training'] : ['Beginner Class', 'Leadership Team', 'Saturday Workshop']);
+  const [title, rows] = mockups[type][locale];
   return (
     <div className={`device-scene ${type} ${compact ? 'is-compact' : ''}`} aria-label={`${type} product interface preview`}>
       <div className="device">
         <div className="device-bar"><span className="mini-mark">EZ</span><i /><i /></div>
-        <div className="device-title"><b>{ko ? (type === 'voice' ? '내 녹음' : type === 'expense' ? '경비' : type === 'invoice' ? '인보이스' : '오늘의 수업') : (type === 'voice' ? 'Your recordings' : type === 'expense' ? 'Expenses' : type === 'invoice' ? 'Invoices' : 'Today’s classes')}</b><span>•••</span></div>
+        <div className="device-title"><b>{title}</b><span>•••</span></div>
         <div className="device-content">
           {type === 'voice' && <div className="wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>}
           {rows.map((row, i) => <div className="ui-row" key={row}><span className={`ui-dot ${i === 0 ? 'active' : ''}`}>{i + 1}</span><p><b>{row}</b><small>{ko ? (type === 'class' ? `${8 + i * 4}명 · ${i === 0 ? '진행 중' : '예정'}` : i === 0 ? '검토 준비' : '정리 및 저장 완료') : (type === 'class' ? `${8 + i * 4} members · ${i === 0 ? 'In progress' : 'Scheduled'}` : i === 0 ? 'Ready to review' : 'Organized and saved')}</small></p><em>{i === 0 ? (ko ? '열기' : 'Open') : '✓'}</em></div>)}
