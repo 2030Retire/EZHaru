@@ -40,7 +40,6 @@ export function Header({ locale = 'en', alternateHref }: { locale?: Locale; alte
         <nav className="desktop-nav" aria-label={ko ? '주요 메뉴' : 'Primary navigation'}>
           <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link>
           <Link href={href('/ax/')}>AX</Link>
-          <Link href={href('/solutions/')}>{ko ? '솔루션' : 'Solutions'}</Link>
           <Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
           <Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link>
           <Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link>
@@ -50,7 +49,7 @@ export function Header({ locale = 'en', alternateHref }: { locale?: Locale; alte
         <details className="mobile-menu">
           <summary aria-label={ko ? '메뉴 열기' : 'Open menu'}><i /><i /><i /></summary>
           <nav>
-            <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/solutions/')}>{ko ? '솔루션' : 'Solutions'}</Link><Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
+            <Link href={href('/')}>{ko ? '홈' : 'Home'}</Link><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/products/')}>{ko ? '제품' : 'Products'}</Link>
             <Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={ko ? '/' : '/ko/'}>{ko ? 'English' : '한국어'}</Link>
           </nav>
         </details>
@@ -70,8 +69,8 @@ export function Footer({ locale = 'en' }: { locale?: Locale }) {
           <p>{ko ? '작은 회사와 그 안에서 일하는 사람을 위한 실용적인 소프트웨어와 자동화.' : 'Practical software and automation for small companies — and the people who run them.'}</p>
         </div>
         <div><h3>{ko ? '제품' : 'Products'}</h3>{products.map(p => <Link key={p.slug} href={href(`/products/${p.slug}/`)}>{p.shortName}</Link>)}</div>
-        <div><h3>{ko ? '솔루션' : 'Solutions'}</h3><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/solutions/')}>{ko ? '업무 진단' : 'Assessment'}</Link><Link href={href('/solutions/')}>{ko ? '운영 시스템' : 'Operational systems'}</Link><Link href={href('/solutions/')}>{ko ? '연결' : 'Integration'}</Link><Link href={href('/solutions/')}>{ko ? '자동화' : 'Automation'}</Link></div>
-        <div><h3>{ko ? '회사' : 'Company'}</h3><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={href('/products/voice/privacy/')}>{ko ? 'Voice 개인정보처리방침' : 'Voice Privacy'}</Link></div>
+        <div><h3>{ko ? '솔루션' : 'Solutions'}</h3><Link href={href('/ax/')}>{ko ? '운영 AX' : 'Operations AX'}</Link><Link href={href('/how-we-work/')}>{ko ? '진행 방식' : 'How We Work'}</Link><Link href={href('/products/flow/')}>EZHaru Flow</Link></div>
+        <div><h3>{ko ? '회사' : 'Company'}</h3><Link href={href('/about/')}>{ko ? '회사 소개' : 'About'}</Link><Link href={href('/contact/')}>{ko ? '문의' : 'Contact'}</Link><Link href={href('/products/voice/privacy/')}>{ko ? 'Voice 개인정보처리방침' : 'Voice Privacy'}</Link></div>
         <p className="script-note">{ko ? <>일은 줄이고.<br />진전은 더 크게.</> : <>Less work.<br />More progress.</>}</p>
       </div>
       <div className="shell footer-bottom"><span>© 2026 EZHaru, LLC. {ko ? '모든 권리 보유.' : 'All rights reserved.'} · Sugar Hill, GA · (470) 789-0023</span><span>Groundwork before AI.</span></div>

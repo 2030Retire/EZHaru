@@ -3032,3 +3032,10 @@ li {
   position: relative;
   max-width: 720px;
 }
+
+.fit-grid.one{grid-template-columns:1fr;max-width:760px}
+.ax-cases{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.ax-cases article{background:var(--surface,#fff);border:1px solid var(--line,#e3e7ee);border-radius:18px;padding:26px}
+.ax-cases h3{margin:0 0 10px;font-size:1.08rem;line-height:1.35}
+.ax-cases p{margin:0;color:var(--muted,#5b6472);line-height:1.6}
+@media (max-width:900px){.ax-cases{grid-template-columns:1fr}}

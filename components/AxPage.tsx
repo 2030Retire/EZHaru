@@ -29,12 +29,19 @@ const copy = {
       ['Requests', 'Shared inbox to organized work', 'Customer, supplier and internal requests pile up in one mailbox.', 'Each email becomes a tracked request; AI reads it, looks up the order or item, and routes it to the right person.'],
       ['Reporting', 'Reports that build themselves', 'The same shipping and stock report every morning, the same management table every week, rebuilt from exports.', 'It refreshes overnight, and the team spends the morning on the exceptions.'],
     ],
+    casesHead: ['FROM THE WORK', 'What we found when we looked', 'The bottleneck is rarely where it first appears.'],
+    cases: [
+      ['When the bottleneck was neither equipment nor headcount', 'Shipping looked slow and invisible. The real issue was a manual scheduling layer needing five updates per shipment, even though the systems of record already exchanged data.'],
+      ['When a person was bridging two systems', 'Instead of improving the manual calendar, we removed it. Existing systems fed a floor board and an office view directly, across five sites and three time zones.'],
+      ['When every case was reviewed by hand', 'The system first recorded its decision beside the human one, then confirmed after a delay, and acted on its own only once agreement had been proven.'],
+    ],
+    howMore: 'See the full process →',
     flowHead: ['THE TOOLKIT', 'EZHaru AX runs on EZHaru Flow', 'EZHaru Flow is the working toolkit we bring to every project, adapted to each customer’s processes and terms. Live demos are shown by our team.'],
     flowCta: 'See EZHaru Flow', demoCta: 'Request a live demo',
     howHead: ['HOW WE WORK', 'Start small, then grow'],
     how: [
       ['support', 'First meeting', 'No charge', 'We show a demo set up in your industry’s terms and talk through where time is likely being lost.'],
-      ['search', 'Process review', 'Credited if the project goes ahead', 'Interviews with the people doing the work, plus your documents and spreadsheets, give a list of today’s manual work, the improvements worth making and a project proposal with scope and a phase-by-phase estimate.'],
+      ['search', 'Process review', 'Quoted to your size · credited if a project follows', 'Interviews with the people doing the work, plus your documents and spreadsheets, give a list of today’s manual work, the improvements worth making and a project proposal with scope and a phase-by-phase estimate.'],
       ['settings', 'Project and run', 'One process at a time', 'We improve one process end to end, keep it running, and move to the next once the first one pays off.'],
     ],
     measureHead: ['SEEING THE CHANGE', 'Making the change visible', 'We don’t claim “productivity up X%”. We show the work that disappeared, the counts the system keeps on its own, and the backlog that shrank.'],
@@ -75,12 +82,19 @@ const copy = {
       ['요청', '공용 메일함을 업무 목록으로', '고객·공급사·사내 요청이 한 메일함에 쌓이고, 시간 나는 사람이 답합니다.', '메일 한 통이 요청 한 건이 됩니다. AI가 읽고 주문·품목을 조회해 맞는 담당자에게 넘깁니다.'],
       ['보고', '저절로 만들어지는 보고서', '매일 아침 같은 출고·재고 보고서를, 매주 같은 경영 보고 표를 다시 만듭니다.', '밤사이 자동으로 갱신되고, 팀은 아침에 예외 건만 봅니다.'],
     ],
+    casesHead: ['현장 사례', '들여다보니 이랬습니다', '병목은 처음 보이는 곳에 있지 않은 경우가 많습니다.'],
+    cases: [
+      ['병목이 장비도 인력도 아니었을 때', '출고가 느리고 현황이 안 보였습니다. 원인은 출고 한 건마다 다섯 번 손으로 고치던 일정표였습니다. 시스템끼리는 이미 데이터를 주고받고 있었습니다.'],
+      ['사람이 두 시스템 사이를 잇고 있을 때', '수작업 일정표를 고치는 대신 없앴습니다. 기존 시스템이 현장 보드와 사무실 화면에 상태를 바로 보내게 했고, 5개 사이트·3개 시간대에서 같은 화면을 봅니다.'],
+      ['모든 건을 사람이 하나씩 검토할 때', '처음엔 시스템 판단을 사람 판단 옆에 기록만 했고, 다음엔 일정 시간 뒤 확정, 일치가 충분히 확인된 뒤에야 바로 처리하게 했습니다.'],
+    ],
+    howMore: '진행 방식 자세히 보기 →',
     flowHead: ['도구', 'EZHaru AX는 EZHaru Flow 위에서 돌아갑니다', 'EZHaru Flow는 저희가 프로젝트마다 가져가는 작동하는 도구이며, 고객마다 업무와 용어에 맞게 조정합니다. 라이브 데모는 담당자가 직접 보여 드립니다.'],
     flowCta: 'EZHaru Flow 보기', demoCta: '라이브 데모 요청',
     howHead: ['진행 방식', '작게 시작해 넓혀 갑니다'],
     how: [
       ['support', '첫 미팅', '비용 없음', '귀사 업종에 맞춘 데모를 보여 드리고, 어디서 시간이 새고 있을지 함께 짚어 봅니다.'],
-      ['search', '업무 진단', '프로젝트로 이어지면 전액 차감', '실무자 인터뷰와 업무 자료·엑셀 보고서로 지금 손으로 하는 일을 정리하고, 개선 후보와 효과, 범위와 단계별 견적이 담긴 프로젝트 제안을 드립니다.'],
+      ['search', '업무 진단', '규모별 견적 · 프로젝트로 이어지면 전액 차감', '실무자 인터뷰와 업무 자료·엑셀 보고서로 지금 손으로 하는 일을 정리하고, 개선 후보와 효과, 범위와 단계별 견적이 담긴 프로젝트 제안을 드립니다.'],
       ['settings', '프로젝트와 운영', '한 번에 프로세스 하나', '프로세스 하나를 처음부터 끝까지 개선하고, 계속 운영하면서 성과가 나면 다음 프로세스로 넓힙니다.'],
     ],
     measureHead: ['변화 확인', '달라진 것을 눈에 보이게', '“생산성 몇 % 향상” 같은 말은 하지 않습니다. 대신 없어진 일, 시스템이 스스로 센 숫자, 줄어든 미결 건으로 보여 드립니다.'],
@@ -119,6 +133,10 @@ export function AxPage({ locale = 'en' }: { locale?: Locale }) {
       <div className="ax-projects">{t.projects.map(([tag, title, before, after]) => <article key={title}><small>{tag}</small><h3>{title}</h3><p className="ax-before"><b>{t.today}</b>{before}</p><p className="ax-after"><b>{t.after}</b>{after}</p></article>)}</div>
     </div></section>
 
+    <section className="section service-areas"><div className="shell"><SectionHead eyebrow={t.casesHead[0]} title={t.casesHead[1]} copy={t.casesHead[2]}/>
+      <div className="ax-cases">{t.cases.map(([title, body]) => <article key={title}><h3>{title}</h3><p>{body}</p></article>)}</div>
+    </div></section>
+
     <section className="section ax-flow"><div className="shell ax-flow-inner">
       <div className="ax-flow-mark"><Image src="/images/symbols/flow.png" alt="EZHaru Flow" width={1254} height={1254}/></div>
       <div><SectionHead eyebrow={t.flowHead[0]} title={t.flowHead[1]} copy={t.flowHead[2]}/><div className="actions"><Link className="button" href={href('/contact/')}>{t.demoCta} <span aria-hidden="true">→</span></Link><Link className="button secondary" href={href('/products/flow/')}>{t.flowCta}</Link></div></div>
@@ -126,6 +144,7 @@ export function AxPage({ locale = 'en' }: { locale?: Locale }) {
 
     <section className="section"><div className="shell"><SectionHead eyebrow={t.howHead[0]} title={t.howHead[1]}/>
       <div className="phase-grid ax-phase">{t.how.map(([icon, title, meta, body], i) => <article key={title}><BrandGlyph name={icon as Glyph}/><span>0{i + 1}</span><small>{meta}</small><h2>{title}</h2><p>{body}</p></article>)}</div>
+      <p className="ax-note"><Link className="text-link" href={href('/how-we-work/')}>{t.howMore}</Link></p>
     </div></section>
 
     <section className="section discipline-section"><div className="shell"><SectionHead eyebrow={t.measureHead[0]} title={t.measureHead[1]} copy={t.measureHead[2]}/>

@@ -23,6 +23,26 @@
       "source": "/ko/products/recorder/:path(.*)",
       "destination": "/ko/products/voice/:path",
       "permanent": true
+    },
+    {
+      "source": "/solutions",
+      "destination": "/ax/",
+      "permanent": true
+    },
+    {
+      "source": "/solutions/:path(.*)",
+      "destination": "/ax/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/solutions",
+      "destination": "/ko/ax/",
+      "permanent": true
+    },
+    {
+      "source": "/ko/solutions/:path(.*)",
+      "destination": "/ko/ax/",
+      "permanent": true
     }
   ]
 }
