@@ -3,21 +3,27 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import { useRef } from 'react';
+import type { Locale } from './data';
 
 const links = [
-  ['#consulting', 'Consulting'],
-  ['#products', 'Products'],
-  ['#method', 'How We Work'],
-  ['/about/', 'About'],
+  ['/ax/', 'Consulting', '컨설팅'],
+  ['/products/', 'Products', '제품'],
+  ['/how-we-work/', 'How We Work', '진행 방식'],
+  ['/about/', 'About', '회사 소개'],
 ] as const;
 
-function Logo() {
-  return <Link href="/" aria-label="EZHaru home">
+function Logo({ ko }: { ko: boolean }) {
+  return <Link href={ko ? '/ko/' : '/'} aria-label={ko ? 'EZHaru 홈' : 'EZHaru home'}>
     <Image src="/corporate-home/EZHaru_Company_Logo_Web.svg" width={151} height={43} alt="EZHaru" />
   </Link>;
 }
 
-export function HomeHeader() {
+export function HomeHeader({ locale, alternateHref }: { locale: Locale; alternateHref: string }) {
+  const ko = locale === 'ko';
+  const contact = ko ? '/ko/contact/' : '/contact/';
+  const review = ko ? '검토 요청' : 'Request a Review';
+  const navigation = links.map(([href, enLabel, koLabel]) => [ko ? `/ko${href}` : href, ko ? koLabel : enLabel]);
+  const language = <Link className="cd-language" href={alternateHref} lang={ko ? 'en' : 'ko'} hrefLang={ko ? 'en' : 'ko'}>{ko ? 'English' : '한국어'}</Link>;
   const menu = useRef<HTMLDetailsElement>(null);
   const trigger = useRef<HTMLElement>(null);
 
@@ -27,34 +33,36 @@ export function HomeHeader() {
   }
 
   return <header className="cd-header"><div className="cd-frame cd-bar">
-    <Logo />
-    <nav className="cd-desktop-nav" aria-label="Primary">
-      {links.map(([href, title]) => <Link key={href} href={href}>{title}</Link>)}
-      <Link href="/ko/" lang="ko" hrefLang="ko">한국어</Link>
+    <Logo ko={ko} />
+    <nav className="cd-desktop-nav" aria-label={ko ? '주요 메뉴' : 'Primary'}>
+      {navigation.map(([href, title]) => <Link key={href} href={href}>{title}</Link>)}
+      {language}
     </nav>
-    <Link className="cd-button cd-desktop-action" href="/contact/">Request a Review</Link>
+    <Link className="cd-button cd-desktop-action" href={contact}>{review}</Link>
     <div className="cd-mobile-controls">
-      <Link className="cd-language" href="/ko/" lang="ko" hrefLang="ko">한국어</Link>
+      {language}
       <details className="cd-mobile-menu" ref={menu} onKeyDown={(event) => {
         if (event.key === 'Escape' && menu.current?.open) {
           event.preventDefault();
           closeMenu(true);
         }
       }}>
-        <summary ref={trigger}>Menu</summary>
-        <nav aria-label="Mobile navigation">
-          {links.map(([href, title]) => <Link key={href} href={href} onClick={() => closeMenu(href.startsWith('#'))}>{title}</Link>)}
-          <Link href="/contact/" onClick={() => closeMenu()}>Request a Review</Link>
+        <summary ref={trigger}>{ko ? '메뉴' : 'Menu'}</summary>
+        <nav aria-label={ko ? '모바일 메뉴' : 'Mobile navigation'}>
+          {navigation.map(([href, title]) => <Link key={href} href={href} onClick={() => closeMenu()}>{title}</Link>)}
+          <Link href={contact} onClick={() => closeMenu()}>{review}</Link>
         </nav>
       </details>
     </div>
   </div></header>;
 }
 
-export function HomeFooter() {
+export function HomeFooter({ locale }: { locale: Locale }) {
+  const ko = locale === 'ko';
+  const prefix = ko ? '/ko' : '';
   return <footer className="cd-frame cd-foot">
-    <Logo />
+    <Logo ko={ko} />
     <p>EZHaru, LLC. · Sugar Hill, GA · <a href="tel:+14707890023">(470) 789-0023</a></p>
-    <nav aria-label="Footer"><Link href="/contact/">Contact</Link><Link href="/products/voice/privacy/">Voice Privacy</Link></nav>
+    <nav aria-label={ko ? '하단 메뉴' : 'Footer'}><Link href={`${prefix}/contact/`}>{ko ? '문의' : 'Contact'}</Link><Link href={`${prefix}/products/voice/privacy/`}>{ko ? 'Voice 개인정보처리방침' : 'Voice Privacy'}</Link></nav>
   </footer>;
 }

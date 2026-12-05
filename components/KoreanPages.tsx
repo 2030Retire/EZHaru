@@ -1,7 +1,8 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { BrandGlyph, GroundworkBanner, PageHero, ProductCard, ProductDetail, ProductMockup, ReviewBanner, SectionHead } from './Site';
-import { productBySlugKo, productsKo, type ProductKey } from './data';
+import { BrandGlyph, GroundworkBanner, PageHero, ProductDetail, ReviewBanner, SectionHead } from './Site';
+import { CorporateCatalog } from './CorporateCatalog';
+import { productBySlugKo, type ProductKey } from './data';
 
 const k = (path: string) => path === '/' ? '/ko/' : `/ko${path}`;
 
@@ -39,7 +40,7 @@ export function KoreanHomePage() {
       <div className="reality-action"><p>문제는 도구가 약해서가 아니라, 도구가 사용할 수 있는 형태로 업무가 정의되지 않았기 때문인 경우가 많습니다.</p><Link className="text-link" href={k('/how-we-work/')}>시작점 찾기 →</Link></div>
     </div></section>
 
-    <section className="section products-section"><div className="shell"><div className="section-row"><SectionHead eyebrow="제품" title="더 단순한 하루를 위한 도구." copy="하나씩 또는 함께 사용하세요. 모든 제품은 다음 행동을 분명하게 만듭니다."/><Link className="text-link" href={k('/products/')}>모든 제품 보기 →</Link></div><div className="product-grid">{productsKo.map(p => <ProductCard product={p} locale="ko" key={p.slug}/>)}</div></div></section>
+    <section className="corporate-home"><div className="cd-frame cd-section"><div className="cd-section-head"><p className="cd-eyebrow">EZHaru 제품</p><h2>더 단순한 하루를 위한 도구.</h2><p>개선하고 싶은 업무 흐름에 맞는 제품을 찾아보세요.</p></div><CorporateCatalog locale="ko" /></div></section>
     <GroundworkBanner locale="ko" />
     <section className="section process-preview"><div className="shell"><div className="section-row"><SectionHead eyebrow="진행 방식" title="불편함에서 진전으로 가는 현실적인 경로." copy="각 단계마다 실제로 쓸 수 있는 결과가 남고, 첫 두 단계에는 분명한 중단 지점이 있습니다."/><Link className="text-link" href={k('/how-we-work/')}>전체 과정 보기 →</Link></div><ol className="process-line">{[
       ['이해', '지금 실제로 보내는 한 주를 봅니다.'], ['정의', '입력, 출력, 담당자, 예외를 정리합니다.'], ['구축', '작지만 완전한 버전을 만듭니다.'], ['현장 적용', '이관하고 교육하며 실제 사용까지 함께합니다.'],
@@ -48,14 +49,6 @@ export function KoreanHomePage() {
   </>;
 }
 
-export function KoreanProductsPage() {
-  return <>
-    <PageHero locale="ko" eyebrow="EZHARU 제품" title="실제 업무를 위한 단순한 도구." copy="반복되는 운영 문제에 우리의 방법을 직접 적용해 만들었습니다. 각각으로도 유용하고, 명확한 프로세스 안에서는 더 강력합니다." visual={<div className="product-stack">{productsKo.map((product, index) => <div key={product.slug} style={{'--i': index} as React.CSSProperties}><ProductMockup type={product.slug} compact locale="ko"/></div>)}</div>}/>
-    <section className="section product-origin"><div className="shell split"><div><SectionHead eyebrow="첫 번째 적용" title="우리 운영에 먼저 적용했습니다."/><p>사업을 시작하자 경비, 인보이스, 미수금, 회의, 미완료 업무가 한꺼번에 생겼습니다. 기억만으로는 감당할 수 없었습니다.</p><p>Voice, Expense, Invoice, Class는 임의로 고른 제품 아이디어가 아닙니다. 프로세스를 정의하고 입력과 출력을 정리하며 업무가 기록을 남기도록 만든 실제 시스템입니다.</p><div className="origin-flow"><span>기억에 의존하는 업무</span><i>→</i><span>경로 정의</span><i>→</i><strong>완성된 시작점</strong></div></div><div className="origin-photo"><Image src="/images/products-workday-v2.png" alt="녹음, 경비, 인보이스, 수업 운영을 보여주는 정돈된 업무 공간" fill sizes="(max-width: 800px) 100vw, 50vw"/></div></div></section>
-    <section className="section"><div className="shell"><SectionHead eyebrow="제품군" title="가장 많은 시간을 빼앗는 업무부터 시작하세요." copy="각 제품은 복사, 확인 요청, 파일명 변경, 재계산으로 이어지는 익숙한 반복을 없앱니다."/><div className="product-grid product-grid-large">{productsKo.map(product => <ProductCard product={product} locale="ko" key={product.slug}/>)}</div></div></section>
-    <section className="soft-cta"><div className="shell product-contact product-contact-graphic"><div className="product-rings" aria-hidden="true"><i/><i/><i/><i/></div><div><p className="eyebrow">어떤 제품이 맞을지 모르겠다면</p><h2>가장 많은 손을 거치는 업무를 알려주세요.</h2><p>제품이 맞는지, 먼저 정의할 것이 있는지, 기존 도구만으로 충분한지 솔직하게 말씀드리겠습니다.</p><Link className="button" href={k('/contact/')}>대화 시작하기 →</Link></div></div></section>
-  </>;
-}
 
 export function KoreanHowPage() {
   const readiness = [

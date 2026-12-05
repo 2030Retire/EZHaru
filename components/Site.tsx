@@ -112,7 +112,7 @@ export function ProductMockup({ type, compact = false, locale = 'en' }: { type: 
   return (
     <div className={`device-scene ${type} ${compact ? 'is-compact' : ''}`} aria-label={`${type} product interface preview`}>
       <div className="device">
-        <div className="device-bar"><span className="mini-mark">EZ</span><i /><i /></div>
+        <div className="device-bar"><span className="mini-mark">EZ</span><span className="concept-ui-label">Concept UI</span><i /><i /></div>
         <div className="device-title"><b>{title}</b><span>•••</span></div>
         <div className="device-content">
           {type === 'voice' && <div className="wave"><i/><i/><i/><i/><i/><i/><i/><i/><i/></div>}

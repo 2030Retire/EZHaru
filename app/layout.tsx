@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './globals.css';
+import './corporate-home.css';
 import { SiteChrome } from '@/components/Chrome';
 import { Analytics } from '@vercel/analytics/next';
 

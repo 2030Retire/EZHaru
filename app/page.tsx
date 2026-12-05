@@ -1,20 +1,10 @@
 import type { Metadata } from 'next';
-import Image from 'next/image';
 import Link from 'next/link';
-import './corporate-home.css';
+import { CorporateCatalog } from '@/components/CorporateCatalog';
 
 export const metadata: Metadata = {
   description: 'EZHaru helps small businesses improve everyday work with practical consulting and focused software.',
 };
-
-const products = [
-  ['Voice', 'voice', 'Turn conversations into material you can revisit.'],
-  ['Expense', 'expense', 'Give every expense a clear path to review.'],
-  ['Invoice', 'invoice', 'See what was billed and what still needs follow-up.'],
-  ['Class', 'class', 'Manage members, classes, attendance, and rank promotions for martial arts schools and other class-based businesses.'],
-  ['PBC', 'pbc', 'Request, collect, and review supporting documents from clients.'],
-  ['Flow', 'flow', 'Route electronic approvals and automate routine workflow steps.'],
-] as const;
 
 const steps = ['Understand the work', 'Define the process', 'Build and validate', 'Put it to work'];
 const assets = '/corporate-home';
@@ -30,7 +20,7 @@ function Photo({ name, alt, width, height, hero = false }: {
     className={hero ? 'cd-hero-photo' : 'cd-editorial-photo'}
     src={`${assets}/${name}-960.webp`}
     srcSet={[640, 960, 1440].map(w => `${assets}/${name}-${w}.webp ${w}w`).join(', ')}
-    sizes={hero ? '(max-width: 759px) calc(100vw - 40px), 1040px' : '(max-width: 759px) calc(100vw - 40px), (max-width: 1264px) 49vw, 574px'}
+    sizes={hero ? '(max-width: 759px) calc(100vw - 40px), (max-width: 1263px) 1040px, calc(50vw + 15px)' : '(max-width: 759px) calc(100vw - 40px), (max-width: 1264px) 49vw, 574px'}
     width={width} height={height} alt={alt}
     loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : undefined}
   />;
@@ -90,14 +80,7 @@ export default function HomePage() {
         <h2>Tools for a simpler workday.</h2>
         <p>Explore six products by the workflow you need to improve.</p>
       </div>
-      <div className="cd-catalog">
-        {products.map(([name, slug, copy]) => <article key={slug}>
-          <Image src={`${assets}/${slug}_small.png`} width={68} height={68} alt="" />
-          <h3>EZHaru {name}</h3>
-          <p>{copy}</p>
-          <Link href={`/products/${slug}/`}>Explore {name} <span aria-hidden="true">→</span></Link>
-        </article>)}
-      </div>
+      <CorporateCatalog />
     </section>
 
     <section className="cd-review">
