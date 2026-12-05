@@ -1,9 +1,10 @@
 import Image from 'next/image';
 import Link from 'next/link';
 import type { Locale } from './data';
+import { catalogLine, catalogLineKo } from '@/app/products/voice/copy';
 
 const products = [
-  ['Voice', 'voice', 'Turn conversations into material you can revisit.', '대화를 나중에 다시 확인할 수 있는 자료로 남기세요.'],
+  ['Voice', 'voice', catalogLine, catalogLineKo],
   ['Expense', 'expense', 'Give every expense a clear path to review.', '지출 기록을 정리하고 검토 과정을 명확하게 관리하세요.'],
   ['Invoice', 'invoice', 'See what was billed and what still needs follow-up.', '청구 내역과 후속 확인이 필요한 항목을 살펴보세요.'],
   ['Class', 'class', 'Manage members, classes, attendance, and rank promotions for martial arts schools and other class-based businesses.', '도장과 수업 기반 사업의 회원, 수업, 출석, 승급을 관리하세요.'],

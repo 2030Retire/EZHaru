@@ -1,4 +1,7 @@
-export const headline = 'Give your AI the conversations your work depends on.';
+export const headline = 'Recording, transcription, summary — that’s where it starts, not where it ends.';
+export const subheadline = 'The write-up happens on its own. Your AI reads it. Your AI uses it.';
+export const catalogLine = 'From recording to a write-up your own AI can use.';
+export const catalogLineKo = '녹음에서 문서 정리까지, 내 AI가 읽고 쓸 수 있는 기록으로.';
 export const introduction = 'Record on your phone, check the details on your PC, and keep the records in your own cloud folders. Connect a compatible AI tool through MCP to use those records in your next report, follow-up, or study session.';
 export const reportExample = {
   prompt: 'Read this week’s site visits and draft the monthly report.',

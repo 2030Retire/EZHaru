@@ -9,6 +9,13 @@
 .voice-intro .voice-identity { display: flex; align-items: center; gap: 8px; margin-bottom: 12px; }
 .voice-intro .voice-identity .cd-eyebrow { margin: 0; }
 .voice-intro h1 { font-size: clamp(40px, 4.8vw, 68px); }
+.voice-intro p.voice-subheadline {
+  margin-top: 16px;
+  color: var(--ez-navy);
+  font-size: clamp(18px, 2vw, 25px);
+  font-weight: 700;
+  line-height: 1.35;
+}
 .voice-intro h2 { font-size: clamp(30px, 3vw, 42px); }
 .voice-intro .voice-example {
   margin: 0;
