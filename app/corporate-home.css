@@ -1,4 +1,4 @@
-.corporate-home {
+.corporate-home, .corporate-interior {
   --ez-blue: #0866ED;
   --ez-navy: #0D2343;
   --ez-white: #FFFFFF;
@@ -437,4 +437,56 @@
 
 @media (max-width: 350px) {
   .corporate-home .cd-mobile-controls { gap: 8px; }
+}
+
+/* Keep the copy on the content grid while the photo reaches the right edge. */
+@media (min-width: 760px) {
+  .corporate-home .cd-hero-grid {
+    --hero-gutter: max(32px, calc((100% - var(--ez-container)) / 2));
+    width: auto;
+    margin-inline: var(--hero-gutter) 0;
+    grid-template-columns: minmax(0, min(calc((100vw - 64px) / 2.05), 585.3659px)) minmax(0, 1fr);
+    position: relative;
+  }
+
+  .corporate-home .cd-hero-photo {
+    position: absolute;
+    grid-column: 2;
+    inset: 0;
+    aspect-ratio: auto;
+    min-height: 0;
+    min-width: 0;
+    object-position: 63% center;
+  }
+}
+
+.corporate-home .cd-review .cd-intro + .cd-button { margin-top: 22px; }
+.corporate-home .cd-catalog article h3 { font-size: 24px; }
+
+/* Shared foundations for the existing editorial and product detail layouts. */
+.corporate-interior {
+  --navy: var(--ez-navy);
+  --ink: var(--ez-navy);
+  --blue: var(--ez-blue);
+  --muted: var(--ez-text-muted);
+  --line: var(--ez-border);
+  --soft: var(--ez-soft-gray);
+  --pale: var(--ez-light-blue);
+  font-family: var(--ez-font-web);
+  color: var(--ez-navy);
+}
+
+.corporate-interior main :is(h1, h2, h3, .lead) { font-family: inherit; }
+.corporate-interior main .page-hero { background: var(--ez-soft-gray); }
+.corporate-interior main .button { border-radius: var(--ez-button-radius); }
+.corporate-interior main :focus-visible {
+  outline: 3px solid var(--ez-action-hover);
+  outline-offset: 4px;
+}
+
+.concept-ui-label {
+  margin-inline-end: auto;
+  color: #475569;
+  font-size: 10px;
+  font-weight: 700;
 }

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
-import { KoreanAboutPage, KoreanContactPage, KoreanHomePage, KoreanHowPage, KoreanProductPage, KoreanProductsPage } from '@/components/KoreanPages';
+import { KoreanAboutPage, KoreanContactPage, KoreanHomePage, KoreanHowPage, KoreanProductPage } from '@/components/KoreanPages';
+import { CorporateProductsPage } from '@/components/CorporateCatalog';
 import type { ProductKey } from '@/components/data';
 import { PrivacyPolicy } from '@/components/PrivacyPolicy';
 import { DeleteAccountPage } from '@/components/DeleteAccountPage';
@@ -26,7 +27,7 @@ export default async function KoreanRoute({ params }: { params: Promise<{ slug?:
   const { slug = [] } = await params;
   const key = slug.join('/');
   if (key === '') return <KoreanHomePage/>;
-  if (key === 'products') return <KoreanProductsPage/>;
+  if (key === 'products') return <CorporateProductsPage locale="ko" />;
   if (key === 'ax') return <AxPage locale="ko"/>;
   if (key === 'how-we-work') return <KoreanHowPage/>;
   if (key === 'about') return <KoreanAboutPage/>;

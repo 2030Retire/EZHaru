@@ -2,7 +2,6 @@
 
 import { useEffect } from 'react';
 import { usePathname } from 'next/navigation';
-import { Footer, Header } from './Site';
 import { HomeFooter, HomeHeader } from './HomeChrome';
 
 export function SiteChrome({ children }: { children: React.ReactNode }) {
@@ -16,9 +15,10 @@ export function SiteChrome({ children }: { children: React.ReactNode }) {
     document.documentElement.lang = locale;
   }, [locale]);
 
-  if (pathname === '/') {
-    return <div className="corporate-home"><HomeHeader /><main id="main" tabIndex={-1}>{children}</main><HomeFooter /></div>;
-  }
-
-  return <><Header locale={locale} alternateHref={alternateHref}/><main id="main">{children}</main><Footer locale={locale}/></>;
+  const usesEditorialLayout = pathname === '/' || neutralPath.replace(/\/$/, '') === '/products';
+  return <div className={usesEditorialLayout ? 'corporate-home' : 'corporate-interior'}>
+    <div className="corporate-home"><HomeHeader locale={locale} alternateHref={alternateHref} /></div>
+    <main id="main" tabIndex={-1}>{children}</main>
+    <div className="corporate-home"><HomeFooter locale={locale} /></div>
+  </div>;
 }
