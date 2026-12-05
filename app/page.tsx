@@ -1,54 +1,115 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
-import { BrandGlyph, GroundworkBanner, ProductCard, ReviewBanner, SectionHead } from '@/components/Site';
-import { products } from '@/components/data';
+import './corporate-home.css';
+
+export const metadata: Metadata = {
+  description: 'EZHaru helps small businesses improve everyday work with practical consulting and focused software.',
+};
+
+const products = [
+  ['Voice', 'voice', 'Turn conversations into material you can revisit.'],
+  ['Expense', 'expense', 'Give every expense a clear path to review.'],
+  ['Invoice', 'invoice', 'See what was billed and what still needs follow-up.'],
+  ['Class', 'class', 'Manage members, classes, attendance, and rank promotions for martial arts schools and other class-based businesses.'],
+  ['PBC', 'pbc', 'Request, collect, and review supporting documents from clients.'],
+  ['Flow', 'flow', 'Route electronic approvals and automate routine workflow steps.'],
+] as const;
+
+const steps = ['Understand the work', 'Define the process', 'Build and validate', 'Put it to work'];
+const assets = '/corporate-home';
+
+function ReviewLink() {
+  return <Link href="/contact/" className="cd-button">Request a Review</Link>;
+}
+
+function Photo({ name, alt, width, height, hero = false }: {
+  name: string; alt: string; width: number; height: number; hero?: boolean;
+}) {
+  return <img
+    className={hero ? 'cd-hero-photo' : 'cd-editorial-photo'}
+    src={`${assets}/${name}-960.webp`}
+    srcSet={[640, 960, 1440].map(w => `${assets}/${name}-${w}.webp ${w}w`).join(', ')}
+    sizes={hero ? '(max-width: 759px) calc(100vw - 40px), 1040px' : '(max-width: 759px) calc(100vw - 40px), (max-width: 1264px) 49vw, 574px'}
+    width={width} height={height} alt={alt}
+    loading={hero ? 'eager' : 'lazy'} fetchPriority={hero ? 'high' : undefined}
+  />;
+}
 
 export default function HomePage() {
   return <>
-    <section className="home-hero">
-      <Image src="/images/hero-office.png" alt="A bright, calm workspace prepared for the day" fill priority sizes="100vw" />
-      <div className="hero-shade" />
-      <div className="shell hero-copy">
-        <p className="eyebrow">PEOPLE + PROCESSES + A SMARTER TOMORROW</p>
-        <h1>Making every<br />workday <span>easier.</span></h1>
-        <p>Practical tools and services for real work. Start simple. Save time. Focus on what matters.</p>
-        <div className="actions"><Link href="/ax/" className="button">Explore Operations AX <span>→</span></Link><Link href="/products/" className="button secondary">Explore Products</Link></div>
-        <div className="hero-proof"><span><BrandGlyph name="people"/>Real business experience</span><span><BrandGlyph name="settings"/>Practical solutions</span><span><BrandGlyph name="data"/>Measurable progress</span></div>
+    <section className="cd-hero">
+      <div className="cd-frame cd-hero-grid">
+        <div className="cd-hero-copy">
+          <p className="cd-eyebrow">Consulting &amp; business software</p>
+          <h1>Making every workday <em>easier.</em></h1>
+          <p className="cd-intro">Improve how work moves through your business. EZHaru helps small teams define processes, connect systems, and manage everyday work.</p>
+          <div className="cd-actions">
+            <ReviewLink />
+            <Link className="cd-button cd-secondary" href="#products">Explore Products</Link>
+          </div>
+        </div>
+        <Photo name="hero-office" alt="Sunlit workspace with a laptop and notebook" width={1440} height={810} hero />
       </div>
-      <p className="hand-note">Less work.<br />More progress.</p>
     </section>
 
-    <section className="section ways"><div className="shell">
-      <SectionHead eyebrow="TWO WAYS WE HELP" title="From understanding to real results." copy="Whether you need hands-on support or focused tools, EZHaru meets you where the work is." centered />
-      <div className="ways-grid">
-        <article><BrandGlyph name="workflow" className="big-icon consulting-icon"/><div><h3>Consulting &amp; Solutions</h3><p>We study how the work actually happens, define the process, connect the systems, and automate what makes sense.</p><Link href="/ax/">Explore Operations AX →</Link></div></article>
-        <article><BrandGlyph name="products" className="big-icon cubes"/><div><h3>EZHaru Products</h3><p>Simple, focused tools built from operational problems we have had to solve ourselves.</p><Link href="/products/">Explore Products →</Link></div></article>
+    <section className="cd-frame cd-section" id="consulting">
+      <div className="cd-section-head">
+        <p className="cd-eyebrow">Consulting &amp; solutions</p>
+        <h2>Make work easier to see and manage.</h2>
       </div>
-    </div></section>
-
-    <section className="section reality-section"><div className="shell">
-      <SectionHead eyebrow="THE REALITY" title="When people become the operating system." copy="Small teams carry work across inboxes, spreadsheets, calendars, and memory. The company stays busy, but the system cannot show where the work is waiting." />
-      <div className="reality-grid">
-        {[
-          ['Your own work starts after hours', 'Customers and incoming requests consume the day.'],
-          ['Procedure lives in people', 'Time off becomes a burden. A resignation becomes an incident.'],
-          ['Progress has to be asked for', 'Answering “where are we?” means calling a meeting.'],
-          ['The same report is rebuilt monthly', 'By the time it is finished, the numbers are already old.'],
-        ].map(([title, body], index) => <article key={title}><span>0{index + 1}</span><h3>{title}</h3><p>{body}</p></article>)}
+      <div className="cd-services">
+        <article>
+          <h3>Operations consulting</h3>
+          <p>Map the work, identify where it waits, and agree on inputs, owners, and exceptions.</p>
+          <Link href="/ax/">Explore Operations AX <span aria-hidden="true">→</span></Link>
+        </article>
+        <article>
+          <h3>Systems and automation</h3>
+          <p>Connect the systems people use and automate steps once the rules are clear.</p>
+          <Link href="/how-we-work/">See how we work <span aria-hidden="true">→</span></Link>
+        </article>
       </div>
-      <div className="reality-action"><p>The problem is usually not a weak tool. It is that the work was never defined in a form a tool can use.</p><Link className="text-link" href="/how-we-work/">Find your starting point →</Link></div>
-    </div></section>
+    </section>
 
-    <section className="section products-section"><div className="shell">
-      <div className="section-row"><SectionHead eyebrow="OUR PRODUCTS" title="Tools for a simpler workday." copy="Use them individually or together — each one keeps the next step clear." /><Link className="text-link" href="/products/">View all products →</Link></div>
-      <div className="product-grid">{products.map(p => <ProductCard product={p} key={p.slug} />)}</div>
-    </div></section>
-    <GroundworkBanner />
+    <section className="cd-method" id="method">
+      <div className="cd-frame cd-editorial">
+        <Photo name="groundwork-mountain" width={1440} height={486} alt="" />
+        <div>
+          <p className="cd-eyebrow">Our approach</p>
+          <h2>Groundwork before AI.</h2>
+          <p>We define the process, check the data and connect the systems first. AI can then help where the workflow calls for it.</p>
+          <ol>{steps.map(step => <li key={step}>{step}</li>)}</ol>
+        </div>
+      </div>
+    </section>
 
-    <section className="section process-preview"><div className="shell">
-      <div className="section-row"><SectionHead eyebrow="HOW WE WORK" title="A practical path from friction to progress." copy="Each stage leaves something useful behind. The first two include a clear place to stop." /><Link className="text-link" href="/how-we-work/">See the full process →</Link></div>
-      <ol className="process-line">{['Understand', 'Define', 'Build', 'Put it to work'].map((x, i) => <li key={x}><span>{i + 1}</span><div><h3>{x}</h3><p>{['See the week you actually have.', 'Fix inputs, outputs, owners, and exceptions.', 'Make the smallest complete version.', 'Migrate, train, and stay through real use.'][i]}</p></div></li>)}</ol>
-    </div></section>
-    <ReviewBanner />
+    <section className="cd-frame cd-section" id="products">
+      <div className="cd-section-head">
+        <p className="cd-eyebrow">EZHaru products</p>
+        <h2>Tools for a simpler workday.</h2>
+        <p>Explore six products by the workflow you need to improve.</p>
+      </div>
+      <div className="cd-catalog">
+        {products.map(([name, slug, copy]) => <article key={slug}>
+          <Image src={`${assets}/${slug}_small.png`} width={68} height={68} alt="" />
+          <h3>EZHaru {name}</h3>
+          <p>{copy}</p>
+          <Link href={`/products/${slug}/`}>Explore {name} <span aria-hidden="true">→</span></Link>
+        </article>)}
+      </div>
+    </section>
+
+    <section className="cd-review">
+      <div className="cd-frame cd-editorial">
+        <Photo name="operational-review" width={1440} height={810} alt="Two professionals reviewing documents together" />
+        <div>
+          <p className="cd-eyebrow">Getting started</p>
+          <h2>Two-Week Operational Review</h2>
+          <p>Bring a recurring workflow you want to improve. EZHaru reviews the bottlenecks and outlines what to address first. The review is quoted to your company’s size.</p>
+          <ReviewLink />
+        </div>
+      </div>
+    </section>
   </>;
 }
