@@ -1,6 +1,6 @@
 import Image from 'next/image';
 import Link from 'next/link';
-import { example, headline, introduction, proofs, reportExample } from './copy';
+import { example, headline, introduction, proofs, reportExample, subheadline } from './copy';
 import './voice-intro.css';
 
 export const metadata = { title: 'Voice', description: introduction };
@@ -15,7 +15,8 @@ export default function Page() {
             <p className="cd-eyebrow">EZHaru Voice</p>
           </div>
           <h1>{headline}</h1>
-          <p className="cd-intro">{introduction}</p>
+          <p className="voice-subheadline">{subheadline}</p>
+          <p className="cd-intro">{introduction} Set up desktop processing for structured drafts.</p>
           <div className="cd-actions">
             <Link className="cd-button" href="/contact/">Talk about your workflow</Link>
             <Link className="cd-button cd-secondary" href="#in-practice">See it in practice</Link>
